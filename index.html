@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Previsão Financeira</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- SheetJS -->
+    <script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
+</head>
+
+<body class="bg-light">
+
+    <div class="container mt-5">
+        <div class="card shadow">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">Previsão Financeira</h4>
+            </div>
+
+            <div class="card-body">
+
+                <div class="mb-3">
+                    <label class="form-label">Upload do arquivo em Excel com as atividades do Cronograma</label>
+                    <input type="file" id="excelFile" class="form-control" accept=".xlsx,.xls,.xlsm">
+                </div>
+
+                <div class="progress mb-4">
+                    <div id="progressBar" class="progress-bar progress-bar-striped progress-bar-animated"
+                        role="progressbar" style="width: 0%">
+                        0%
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-end gap-2">
+                    <button id="btnProcessar" class="btn btn-success btn-sm" onclick="processarArquivo()">
+                        Processar
+                    </button>
+
+                    <button id="btnCancelar" class="btn btn-danger btn-sm" onclick="cancelarProcessamento()" disabled>
+                        Cancelar
+                    </button>
+                </div>
+
+            </div>
+
+
+        </div>
+    </div>
+
+    <div><p>   </p></div>
+
+    <div class="alert alert-info border mb-4">
+
+        <h6 class="fw-bold mb-3">📘 Requisitos para Upload do Arquivo</h6>
+
+        <ul class="mb-3">
+            <li>O arquivo deve estar no formato <strong>.xlsx, .xls ou .xlsm</strong>.</li>
+            <li>A planilha principal deve conter os dados do cronograma na primeira aba.</li>
+            <li>As colunas de períodos devem iniciar na coluna <strong>O</strong> até <strong>FL</strong>.</li>
+            <li>A coluna <strong>J</strong> deve conter o código <strong>EPC12-EAP</strong>.</li>
+        </ul>
+
+        <h6 class="fw-bold mb-2">📊 Formatação Automática</h6>
+
+        <ul class="mb-3">
+            <li>O sistema converte automaticamente horas para número decimal.</li>
+        </ul>
+
+    </div>
+
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+
+</html>
